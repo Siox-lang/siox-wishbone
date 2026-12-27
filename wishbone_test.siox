@@ -7,7 +7,7 @@ use wishbone::{Wishbone, Slave};
 // transfer on the next cycle.
 entity Register { clk: Bit in, bus: Wishbone<8, 32> Slave }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let ack: Bit = '0';
     step: process {
         if clk.rising() {

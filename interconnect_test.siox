@@ -7,7 +7,7 @@ use wishbone::{Wishbone, Slave, Interconnect, Arbiter};
 // transfer on the next cycle.
 entity Register { clk: Bit in, bus: Wishbone<8, 32> Slave }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     let ack: Bit = '0';
     step: process {
         if clk.rising() {
@@ -25,10 +25,10 @@ impl Register {
 }
 
 // Two Masters share an arbiter in front of a two-Slave interconnect.
-entity System { clk: Bit in, masters: Wishbone<8, 32>[2] Slave }
+entity System { clk: Bit in, masters: [Wishbone<8, 32>; 2] Slave }
 impl System {
     let shared: Wishbone<8, 32>;
-    let slaves: Wishbone<8, 32>[2];
+    let slaves: [Wishbone<8, 32>; 2];
     let arbiter: Arbiter<8, 32, 2> = { .clk = clk, .up = masters, .down = shared };
     let bus: Interconnect<8, 32, 2, 4> = { .clk = clk, .up = shared, .down = slaves };
     let r0: Register = { .clk = clk, .bus = slaves[0] };
@@ -39,7 +39,7 @@ impl System {
 entity InterconnectTest {}
 impl InterconnectTest {
     let clk: Bit = '0';
-    let m: Wishbone<8, 32>[2];
+    let m: [Wishbone<8, 32>; 2];
     let dut: System = { .clk = clk, .masters = m };
     m[0].sel = 0xF; m[1].sel = 0xF; m[0].we = '1'; m[1].we = '1';
     m[0].cyc = '0'; m[0].stb = '0'; m[1].cyc = '0'; m[1].stb = '0';

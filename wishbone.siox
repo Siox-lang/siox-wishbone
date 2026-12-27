@@ -13,10 +13,10 @@ module wishbone;
 use std::bits::unsigned;
 
 pub struct Wishbone<A: integer, D: integer> {
-    pub adr: unsigned[A],
-    pub dat_w: unsigned[D],
-    pub dat_r: unsigned[D],
-    pub sel: unsigned[D / 8],
+    pub adr: unsigned<A>,
+    pub dat_w: unsigned<D>,
+    pub dat_r: unsigned<D>,
+    pub sel: unsigned<D / 8>,
     pub we: Bit,
     pub cyc: Bit,
     pub stb: Bit,
@@ -44,12 +44,12 @@ pub view Slave<A: integer, D: integer> for Wishbone<A, D> {
 pub entity Interconnect<A: integer, D: integer, N: integer, REGION: integer> {
     clk: Bit in,
     up: Wishbone<A, D> Slave,
-    down: Wishbone<A, D>[N] Master
+    down: [Wishbone<A, D>; N] Master
 }
 
 impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, REGION> {
-    let owner: unsigned[A] = 0;
-    let target: unsigned[A];
+    let owner: unsigned<A> = 0;
+    let target: unsigned<A>;
     let unmapped: Bit = '0';
     target = if up.stb { up.adr >> REGION } else { owner };
 
@@ -94,7 +94,7 @@ impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, 
 // Arbitration takes a cycle, during which the requester sees `stall`.
 pub entity Arbiter<A: integer, D: integer, N: integer> {
     clk: Bit in,
-    up: Wishbone<A, D>[N] Slave,
+    up: [Wishbone<A, D>; N] Slave,
     down: Wishbone<A, D> Master
 }
 
