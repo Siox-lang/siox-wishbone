@@ -37,4 +37,4 @@ sioxc --std <sioxc>/std --test wishbone_test.siox -o wishbone_test && ./wishbone
 
 `wishbone_test.siox` and `interconnect_test.siox` drive the interface, the
 interconnect and the arbiter from testbenches. Needs a
-`sioxc` with Siox-lang/sioxc#69: arrays of view ports.
+`sioxc` with Siox-lang/sioxc#1091 (2026-12-27) or later.
